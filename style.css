@@ -12,8 +12,8 @@
   --blaze-yellow: #ECF409;
   --blaze-yellow-soft: #FBFECF;
 
-  --blaze-dark: #171717;
-  --blaze-text: #111827;
+  --blaze-dark: #0b1c38;
+  --blaze-text: #142b46;
   --blaze-muted: #667085;
   --blaze-border: #E5E7EB;
   --blaze-light: #F8FAFC;
@@ -86,7 +86,7 @@ select {
   backdrop-filter: blur(18px);
 
   border-bottom:
-    1px solid rgba(17, 24, 39, 0.07);
+    1px solid rgba(11, 28, 56, 0.07);
 }
 
 .nav {
@@ -512,7 +512,7 @@ select {
 
   box-shadow:
     0 30px 70px
-    rgba(17, 24, 39, 0.18);
+    rgba(11, 28, 56, 0.18);
 }
 
 .hero-card::after {
@@ -695,7 +695,7 @@ select {
 
   box-shadow:
     0 18px 40px
-    rgba(17, 24, 39, 0.08);
+    rgba(11, 28, 56, 0.08);
 }
 
 .program-card::after {
@@ -995,7 +995,7 @@ select {
 
   box-shadow:
     0 12px 30px
-    rgba(0, 0, 0, 0.12);
+    rgba(11, 28, 56, 0.12);
 
   transition:
     transform 0.2s ease;
@@ -1069,7 +1069,7 @@ select {
 
   box-shadow:
     0 15px 40px
-    rgba(17, 24, 39, 0.05);
+    rgba(11, 28, 56, 0.05);
 }
 
 .contact-card > div {
@@ -1845,7 +1845,7 @@ footer::before {
 
   box-shadow:
     0 16px 45px
-    rgba(17, 24, 39, 0.06);
+    rgba(11, 28, 56, 0.06);
 }
 
 .contact-map-heading {
@@ -2196,7 +2196,7 @@ footer::before {
 }
 
 .hero-title .hero-dark {
-  color: #171717;
+  color: #0b1c38;
 }
 
 .hero-title .hero-aqua {
@@ -2274,13 +2274,13 @@ footer::before {
   border: 1px solid var(--blaze-border);
   border-radius: 22px;
   background: #fff;
-  box-shadow: 0 14px 38px rgba(17, 24, 39, 0.05);
+  box-shadow: 0 14px 38px rgba(11, 28, 56, 0.05);
   transition: transform 0.22s ease, box-shadow 0.22s ease;
 }
 
 .news-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 20px 48px rgba(17, 24, 39, 0.09);
+  box-shadow: 0 20px 48px rgba(11, 28, 56, 0.09);
 }
 
 .news-card-featured {
@@ -2445,3 +2445,45 @@ footer::before {
   outline: 3px solid #142b46;
   outline-offset: 3px;
 }
+
+/* Public assessment panel: three direct exam choices, adapted to Blaze's navy palette. */
+.hero-card.assessment-panel {
+  background: linear-gradient(145deg, #0b1c38 0%, #173c59 100%);
+  border-top: 3px solid var(--blaze-pink);
+  box-shadow: 0 18px 48px rgba(11, 28, 56, .20);
+  padding: clamp(22px, 3vw, 36px);
+}
+.assessment-panel::after { pointer-events: none; opacity: .85; }
+.assessment-panel .hero-card-label { color: var(--blaze-aqua); letter-spacing: .08em; }
+.assessment-panel h2 { font-size: clamp(25px, 2.6vw, 35px); margin: 17px 0 12px; line-height: 1.17; color: #fff; }
+.assessment-panel > p { color: #d9e7f3; font-size: 14px; margin: 0; }
+.assessment-choices { display: grid; gap: 10px; margin-top: 24px; position: relative; z-index: 2; }
+.assessment-choice {
+  --exam-accent: var(--blaze-aqua);
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr) 22px;
+  gap: 13px;
+  align-items: center;
+  min-height: 76px;
+  padding: 12px 15px;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 14px;
+  background: rgba(255,255,255,.07);
+  color: #fff;
+  text-decoration: none;
+  transition: background .16s, border-color .16s, transform .16s;
+}
+.assessment-choice.assessment-hsk { --exam-accent: var(--blaze-yellow); }
+.assessment-choice.assessment-english { --exam-accent: #f49aba; }
+.assessment-choice:hover { background: rgba(255,255,255,.13); border-color: var(--exam-accent); transform: translateY(-2px); }
+.assessment-choice:focus-visible { outline: 3px solid var(--exam-accent); outline-offset: 3px; }
+.assessment-symbol { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 11px; color: #0b1c38; background: var(--exam-accent); font-size: 25px; font-weight: 800; line-height: 1; }
+.assessment-choice-text { min-width: 0; display: grid; gap: 3px; }
+.assessment-choice-text strong { color: #fff; font-size: 20px; line-height: 1.2; font-weight: 800; }
+.assessment-choice-text small { color: #d2e2f0; font-size: 13px; line-height: 1.4; }
+.assessment-arrow { text-align: right; color: var(--exam-accent); font-size: 20px; font-weight: 700; }
+@media (max-width: 620px) {
+  .hero-card.assessment-panel { padding: 22px; border-radius: 20px; }
+  .assessment-choice { padding: 10px 12px; min-height: 72px; }
+}
+@media (prefers-reduced-motion: reduce) { .assessment-choice { transition: none; } }
