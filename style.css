@@ -2428,3 +2428,20 @@ footer::before {
 #news .news-card:not(:has(.news-card-body)) {
   padding: 30px 28px 32px;
 }
+
+
+/* Assessment Center public entry, keeps existing hero actions responsive. */
+.hero-actions .assessment-cta {
+  background: var(--blaze-aqua);
+  border-color: var(--blaze-aqua);
+  color: #142b46;
+  font-weight: 750;
+}
+.hero-actions .assessment-cta:hover {
+  background: var(--blaze-aqua-soft);
+  border-color: var(--blaze-aqua);
+}
+.hero-actions .assessment-cta:focus-visible {
+  outline: 3px solid #142b46;
+  outline-offset: 3px;
+}
